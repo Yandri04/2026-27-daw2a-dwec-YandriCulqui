@@ -52,7 +52,7 @@ function validarClave() {
   }
 }
 
-function camposRellenos() {
+function comprobarCampos() {
   if (
     nombre.value.trim() == "" ||
     apellidos.value.trim() == "" ||
