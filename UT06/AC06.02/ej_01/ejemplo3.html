@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ejemplo 3</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <div id="d1">
+      <input type="button" name="boton" value="Crear parrafo" id="b1" onclick="crearParrafo()" />
+      <input type="button" name="boton" value="Eliminar parrafo" id="b2" onclick="eliminarParrafo()" disabled="" />
+    </div>
+  </body>
+  <script>
+    function crearParrafo() {
+      //Creamos el nodo que representa el tag
+      let parrafo = document.createElement('p');
+      //Creamos el nodo que representa el texto
+      let contenido = document.createTextNode('Nuevo parrafo añadido');
+      //Añadimos el contenido como hijo del parrafo
+      parrafo.appendChild(contenido);
+      //Ahora insertamos el parrafo como hijo del div
+      document.getElementById('d1').appendChild(parrafo);
+      document.getElementById('b2').disabled = false;
+    }
+
+    function eliminarParrafo() {
+      //Para eliminar un nodo primero debemos identificarlo
+      //Si le hubiésemos puesto id al párrafo podríamos recuperarlo directamente
+      let parrafos = document.getElementsByTagName('p');
+      //Ahora borramos el parrafo como hijo del div, siempre borramos desde el nodo padre
+      // si nos hciciera falta usamos la propiedad parentNode
+      document.getElementById('d1').removeChild(parrafos[0]);
+      document.getElementById('b2').disabled = true;
+    }
+  </script>
+</html>

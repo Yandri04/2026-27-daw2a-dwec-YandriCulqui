@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Ejemplo 5</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <div style="border: 1px solid red;" onmouseover="ratonEncima()" onmouseout="ratonFuera()">--DIV--</div>
+  </body>
+  <script>
+    function ratonEncima() {
+      //Accedemos al valor del nodo que representa el div
+      document.getElementsByTagName('div')[0].childNodes[0].nodeValue = 'El RATÓN ESTÁ ENCIMA';
+    }
+    function ratonFuera() {
+      //Accedemos al valor del nodo que representa el div
+      document.getElementsByTagName('div')[0].childNodes[0].nodeValue = 'El RATÓN NO ESTÁ ENCIMA';
+    }
+  </script>
+</html>
