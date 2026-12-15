@@ -1,0 +1,151 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Título DOM</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <!-- Muy importante no acceder al modelo DOM sin que la página se haya cargado por completo.
+        No ejecutamos código para DOM en el head, pues el árbol no se habrá cargado completamente -->
+    <p>Parrafo DOM</p>
+    <p>Parrafo DOM segundo</p>
+    <p>Parrafo DOM tres</p>
+  </body>
+  <script>
+    function pruebaDOM() {
+      //Obtenemos el nodo <html>, de este derivan <head> y <body>
+      let obj_html = document.documentElement;
+      //Obtenemos el nodo <head>
+      let obj_head = obj_html.firstChild;
+      //Obtenemos el nodo <body>
+      let obj_body = obj_html.lastChild;
+      let i = 0;
+
+      alert(
+        "document es un nodo de tipo: " +
+          document.nodeType +
+          " y valor:" +
+          document.nodeValue +
+          " y nombre:" +
+          document.nodeName,
+      );
+      alert(
+        "obj_html es un nodo de tipo: " +
+          obj_html.nodeType +
+          " y valor:" +
+          obj_html.nodeValue +
+          " y nombre:" +
+          obj_html.nodeName,
+      );
+      alert(
+        "obj_head es un nodo de tipo: " +
+          obj_head.nodeType +
+          " y valor:" +
+          obj_head.nodeValue +
+          " y nombre:" +
+          obj_head.nodeName,
+      );
+      alert(
+        "obj_body es un nodo de tipo: " +
+          obj_body.nodeType +
+          " y valor:" +
+          obj_body.nodeValue +
+          " y nombre:" +
+          obj_body.nodeName,
+      );
+
+      //Recorremos los hijos de document
+      for (i = 0; i < document.childNodes.length; i++) {
+        alert(
+          "Soy el nodo " +
+            i +
+            " y nombre:" +
+            document.childNodes[i].nodeName +
+            " y tipo:" +
+            document.childNodes[i].nodeType,
+        );
+      }
+
+      //TODO: ¿es más eficiente esto o guardar cada nodo en una variable? accediendo a cada nodo mediatne variable
+      alert(
+        "Soy el nodo " +
+          document.getElementsByTagName("html")[0].nodeName +
+          " y tipo:" +
+          document.getElementsByTagName("HTML")[0].nodeType,
+      );
+      alert(
+        "Soy el nodo " +
+          document.getElementsByTagName("head")[0].nodeName +
+          " y tipo:" +
+          document.getElementsByTagName("HEAD")[0].nodeType,
+      );
+      alert(
+        "Soy el nodo " +
+          document.getElementsByTagName("body")[0].nodeName +
+          " y tipo:" +
+          document.getElementsByTagName("BODY")[0].nodeType,
+      );
+
+      /* Otra forma de acceder a head y body, si hubiese más nodos hijos de html, accederiamos así*/
+      obj_head = obj_html.childNodes[0];
+      obj_body = obj_html.childNodes[2];
+      let numeroHijos = obj_html.childNodes.length;
+
+      //Tenemos 3 hijos, 2 de tipo Element que representan a head y body
+      //El otro nodo el de la posición 1 es un nodo TextNode que los navegadores añaden para
+      //resperesentar los espacios en blanco entre tags, es decir, los /n y el formato con tabulaciones que añadimos lo representan mediante TextNode
+      alert("obj_html tiene: " + numeroHijos + " nodos hijo");
+      alert(
+        "obj_head es un nodo de tipo: " +
+          obj_head.nodeType +
+          " y valor:" +
+          obj_head.nodeValue,
+      );
+      alert(
+        "obj_body es un nodo de tipo: " +
+          obj_body.nodeType +
+          " y valor:" +
+          obj_body.nodeValue,
+      );
+
+      //Recorremos con un bucle solo nodos de tipo element
+      for (i = 0; i < numeroHijos; i++) {
+        if (obj_html.childNodes[i].nodeType == Node.ELEMENT_NODE) {
+          alert("Soy el nodo " + i + " y soy de tipo Element");
+        }
+      }
+
+      //Recorremos con un bucle los nodos hijos del body
+      alert("body tiene " + obj_body.childNodes.length + " hijos");
+      for (i = 0; i < obj_body.childNodes.length; i++) {
+        alert(
+          "Soy el nodo " + i + " y nombre:" + obj_body.childNodes[i].nodeName,
+        );
+        if (obj_body.childNodes[i].nodeName == "P") {
+          alert(
+            "Soy el nodo hijo de " +
+              i +
+              " y de tipo:" +
+              obj_body.childNodes[i].nodeType +
+              " y valor:" +
+              obj_body.childNodes[i].firstChild.nodeValue,
+          );
+        }
+      }
+
+      //También podemos acceder a html a través de algún hijo
+      obj_html = obj_body.parentNode;
+      alert(
+        "obj_html es un nodo de tipo: " +
+          obj_html.nodeType +
+          " y valor:" +
+          obj_html.nodeValue +
+          " y nombre:" +
+          obj_html.nodeName,
+      );
+    }
+    /** Muy importante no acceder al modelo DOM sin que la página se haya cargado por completo.
+     No ejecutamos código para DOM en el head, pues el árbol no se habrá cargado completamente **/
+    window.onload = pruebaDOM;
+  </script>
+</html>

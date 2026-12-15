@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Título DOM - Ejercicio 5</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  </head>
+  <body>
+    <p>Parrafo fuera</p>
+
+    <div style="border: 1px solid red">
+      <p>Segundo Parrafo dentro del div</p>
+      <p>Tercer Parrafo dentro del div</p>
+    </div>
+  </body>
+  <script>
+    function pruebaDOM() {
+      let obj_html = document.documentElement;
+      let obj_body = obj_html.lastChild;
+      let i = 0;
+
+      for (i = 0; i < obj_body.childNodes.length; i++) {
+        let hijoBody = obj_body.childNodes[i];
+
+        if (
+          hijoBody.nodeType == Node.ELEMENT_NODE &&
+          hijoBody.nodeName == "DIV"
+        ) {
+          for (let j = 0; j < hijoBody.childNodes.length; j++) {
+            let hijoDiv = hijoBody.childNodes[j];
+
+            if (
+              hijoDiv.nodeType == Node.ELEMENT_NODE &&
+              hijoDiv.nodeName == "P"
+            ) {
+              alert(
+                "Texto del párrafo dentro del div: " +
+                  hijoDiv.firstChild.nodeValue,
+              );
+            }
+          }
+        }
+      }
+    }
+
+    window.onload = pruebaDOM;
+  </script>
+</html>
