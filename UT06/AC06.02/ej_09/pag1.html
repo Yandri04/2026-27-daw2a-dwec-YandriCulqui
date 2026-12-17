@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ej_09</title>
+  </head>
+  <body>
+    <fieldset>
+      <legend>Inserte un texto</legend>
+      <input type="text" id="txtInTabla" />
+      <input
+        id="btn"
+        type="button"
+        value="Insertar a la tabla"
+        onclick="insertar()"
+      />
+    </fieldset>
+    <br />
+    <fieldset>
+      <legend>Tabla</legend>
+      <table id="tabla">
+        <tr>
+          <th>Text añadido</th>
+          <th>Eliminar</th>
+          <th>Duplicar</th>
+        </tr>
+      </table>
+    </fieldset>
+    
+    <script src="script.js"></script>
+  </body>
+</html>
