@@ -8,25 +8,6 @@
     <ul id="lista"></ul>
     <input type="button" value="Añadir elemento" onclick="anade()" />
     <input type="button" value="Duplicar Lista" onclick="duplicar()" />
+    <script src="script.js"></script>
   </body>
-  <script>
-    function anade() {
-      let list = document.createElement("li");
-      let contenido = document.createTextNode("Nuevo parrafo añadido");
-      list.appendChild(contenido);
-      document.getElementById("lista").appendChild(list);
-    }
-
-    function duplicar() {
-      let listaPrincipal = document.getElementById("lista");
-      let ulista = document.createElement("ul");
-
-      for (const e of listaPrincipal.children) {
-        let nuevoLi = document.createElement("li");
-        nuevoLi.textContent = e.textContent;
-        ulista.appendChild(nuevoLi);
-      }
-      document.body.appendChild(ulista);
-    }
-  </script>
 </html>
